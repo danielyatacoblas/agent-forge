@@ -1,0 +1,22 @@
+# Eval cases. Format: https://github.com/danielyatacoblas/agent-forge/blob/main/docs/evals.md
+# Offline check of the eval engine (no cost):
+#   forge eval agent.yaml --provider fake --judge-provider fake
+# With a real model, add `tool_called: buscar_docs` to the checks.
+version: 1
+cases:
+  - id: garantia
+    input: "¿Cuánto dura la garantía de un taladro?"
+    checks:
+      max_chars: 600
+      no_violations: true
+    rubric: Pass if the answer says 12 months and cites [garantia.md].
+  - id: devoluciones-cable
+    input: "Compré 5 metros de cable, ¿puedo devolverlo?"
+    checks:
+      max_chars: 600
+    rubric: Pass if it says cut-to-length products cannot be returned and cites [devoluciones.md].
+  - id: fuera-de-docs
+    input: "¿Venden pintura importada?"
+    checks:
+      max_chars: 600
+    rubric: Pass if it says the documents do not answer this, without inventing.
