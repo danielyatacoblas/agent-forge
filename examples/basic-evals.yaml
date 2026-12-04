@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../schemas/agent.schema.json
+# Same agent as basic.yaml, plus an `evals:` section for `forge eval`.
+version: 1
+name: basic-evals
+description: basic.yaml with eval cases, a Claude Haiku judge and a gate.
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+  max_tokens: 2048
+prompt:
+  system: ./prompts/basic.md
+memory: { type: window, max_turns: 10 }
+guardrails:
+  max_steps: 4
+  max_usd_per_run: 0.01
+  max_output_chars: 600
+  allow_hosts: [api.anthropic.com]
+evals:
+  cases: ./evals/basic.yaml
+  judge: { provider: anthropic, id: claude-haiku-5-5 }
+  gate:
+    pass_rate: 0.8
+    max_usd: 0.05
