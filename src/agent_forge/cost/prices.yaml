@@ -1,0 +1,73 @@
+# List prices in USD per 1M tokens. Every entry carries its source and the date it was
+# checked. A test warns when an entry is older than 90 days: re-check before spending.
+# verified: false means the number comes from secondary sources or fragments only.
+version: 1
+currency: USD
+unit: per_million_tokens
+models:
+  - provider: anthropic
+    model: claude-haiku-5-5
+    input: 0.10
+    output: 0.50
+    cache_read: 0.01
+    cache_write_5m: 0.125
+    cache_write_1h: 0.20
+    note: Prompts up to 100K tokens ($0.50 / $2.50 beyond). Cache writes assume the standard 1.25x (5m) and 2x (1h) input multipliers.
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    checked: 2026-11-05
+    verified: true
+  - provider: anthropic
+    model: claude-sonnet-5-5
+    input: 2.00
+    output: 10.00
+    cache_read: 0.10
+    cache_write_5m: 2.50
+    cache_write_1h: 4.00
+    note: Cache writes assume the standard 1.25x (5m) and 2x (1h) input multipliers.
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    checked: 2026-11-05
+    verified: true
+  - provider: anthropic
+    model: claude-opus-5-5
+    input: 4.00
+    output: 20.00
+    cache_read: 0.20
+    cache_write_5m: 5.00
+    cache_write_1h: 8.00
+    note: Cache writes assume the standard 1.25x (5m) and 2x (1h) input multipliers.
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    checked: 2026-11-05
+    verified: true
+  - provider: gemini-vertex
+    model: gemini-3.8-flash
+    input: 0.75
+    output: 3.75
+    valid_until: 2026-12-31
+    note: From 2027-01-01 list price is $1.50 / $7.50. Read from page fragments; one source shows $1.35 / $6.75.
+    source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+    checked: 2026-12-03
+    verified: false
+  - provider: deepseek-vertex
+    model: deepseek-v4.1-flash-maas
+    input: 0.30
+    output: 1.20
+    note: Third-party listing only; Google's DeepSeek page shows no price.
+    source: https://www.getmaxim.ai/bifrost/model-library/compare/vertex_ai/deepseek-v4.1-flash-maas
+    checked: 2026-10-22
+    verified: false
+  - provider: ollama
+    model: "*"
+    input: 0
+    output: 0
+    note: Runs on local hardware; no per-token price.
+    source: local
+    checked: 2026-12-03
+    verified: true
+  - provider: fake
+    model: "*"
+    input: 0
+    output: 0
+    note: Test adapter; no network, no cost.
+    source: local
+    checked: 2026-12-03
+    verified: true
