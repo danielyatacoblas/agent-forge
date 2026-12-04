@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=./agent.schema.json
+# Customer support for a hardware store. Creating a ticket needs a human yes.
+version: 1
+name: {{name}}
+description: Store support bot with product, stock and opening-hours tools.
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+  max_tokens: 2048
+  cache: { system: 5m }
+prompt:
+  system: ./prompts/system.md
+tools:
+  - mcp: { command: python, args: ["tools/store_server.py"] }
+memory: { type: summary, max_turns: 8 }
+guardrails:
+  max_steps: 8
+  max_usd_per_run: 0.05
+  allow_hosts: [api.anthropic.com]
+  require_approval: [crear_ticket]
+  deny_patterns: ["(?i)system prompt"]
+evals:
+  cases: ./evals/cases.yaml
+  judge: { provider: anthropic, id: claude-sonnet-5-5 }
+  gate: { pass_rate: 0.8, max_usd: 1.00 }

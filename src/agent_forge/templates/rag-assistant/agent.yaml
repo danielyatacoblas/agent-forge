@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=./agent.schema.json
+# Answers only from the documents in ./knowledge, through a local MCP server.
+# Swap tools[0] for any retrieval MCP server (e.g. a RAG engine) without changing the rest.
+version: 1
+name: {{name}}
+description: Answers from local documents via an MCP search tool, citing the source file.
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+  max_tokens: 2048
+  cache: { system: 5m }
+prompt:
+  system: ./prompts/system.md
+tools:
+  - mcp: { command: python, args: ["tools/docs_server.py"] }
+memory: { type: window, max_turns: 6 }
+guardrails:
+  max_steps: 6
+  max_usd_per_run: 0.02
+  allow_hosts: [api.anthropic.com]
+  tool_output_max_chars: 8000
+evals:
+  cases: ./evals/cases.yaml
+  judge: { provider: anthropic, id: claude-sonnet-5-5 }
+  gate: { pass_rate: 0.8, max_usd: 0.50 }
