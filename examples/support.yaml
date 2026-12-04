@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../schemas/agent.schema.json
+# Full spec example. Tool 0 is the local example server over stdio (started with cwd =
+# this folder). Tool 1 shows the HTTP form; it must be running and must not repeat tool 0's
+# tool names (open_tools rejects duplicates).
+version: 1
+name: soporte-ferreteria
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+  max_tokens: 1024
+  cache: { system: 1h }
+prompt:
+  system: ./prompts/basic.md
+tools:
+  - mcp: { command: "python", args: ["./mcp_servers/tienda_server.py"] }
+  - mcp: { url: "http://localhost:8808/mcp" }
+memory: { type: window, max_turns: 10 }
+guardrails:
+  max_steps: 8
+  max_usd_per_run: 0.05
+  allow_hosts: [api.anthropic.com]
+  require_approval: [enviar_correo]
+evals:
+  cases: ./evals/soporte.yaml
+  judge: { provider: anthropic, id: claude-sonnet-5-5 }
+  gate: { pass_rate: 0.9, max_usd: 1.00 }
