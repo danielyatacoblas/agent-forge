@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {"text": "Busco el stock."},
+          {
+            "functionCall": {"name": "buscar_stock", "args": {"sku": "MART-16"}},
+            "thoughtSignature": "Zm4tc2ln"
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 200,
+    "candidatesTokenCount": 40,
+    "totalTokenCount": 240
+  },
+  "modelVersion": "gemini-3.8-flash",
+  "responseId": "resp_fixture_02"
+}

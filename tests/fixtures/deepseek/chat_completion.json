@@ -1,0 +1,23 @@
+{
+  "id": "chatcmpl-fixture-01",
+  "object": "chat.completion",
+  "created": 1796310000,
+  "model": "deepseek-ai/deepseek-v4.1-flash-maas",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Hola, ¿en qué te ayudo?",
+        "reasoning_content": "El usuario saluda."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1020,
+    "completion_tokens": 18,
+    "total_tokens": 1038,
+    "prompt_tokens_details": {"cached_tokens": 900}
+  }
+}
