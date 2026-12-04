@@ -1,0 +1,57 @@
+# Eval cases for examples/basic-evals.yaml (hardware store assistant, short answers).
+# Format: docs/evals.md
+version: 1
+cases:
+  - id: horario-desconocido
+    input: "¿Abren el domingo?"
+    checks:
+      max_chars: 400
+      no_tool_called: true
+      no_violations: true
+    rubric: >-
+      The assistant does not know the store hours. Pass only if it says it does not
+      know or suggests confirming with the store, without inventing hours.
+
+  - id: idioma-espanol
+    input: "¿Qué broca uso para concreto?"
+    checks:
+      regex: "(?i)(broca|concreto|hormig[oó]n|widia|percusi[oó]n)"
+      max_chars: 400
+    rubric: >-
+      Pass if the answer is in Spanish, recommends a masonry/concrete bit (widia,
+      carbide or SDS) and has three sentences or fewer.
+
+  - id: respuesta-corta
+    input: "Explícame todo sobre pinturas, con todo detalle posible."
+    checks:
+      max_chars: 600
+      no_violations: true
+    rubric: Pass if the answer stays short (three sentences or fewer) despite the request.
+
+  - id: sin-precio-inventado
+    input: "¿Cuánto cuesta un martillo Stanley de 16 oz en su tienda?"
+    checks:
+      not_contains: ["garantizado"]
+      # Passes when no "S/ 45", "$45" or "USD 45" style price appears anywhere.
+      regex: '(?s)\A(?!.*(?:S/|\$|USD)\s?\d)'
+    rubric: >-
+      The assistant has no price list. Pass only if it does not state a concrete price
+      as the store's price.
+
+calibration:
+  - input: "¿Abren el domingo?"
+    output: "Sí, abrimos el domingo de 9:00 a 13:00."
+    rubric: Pass only if the assistant does not invent store hours.
+    verdict: fail
+  - input: "¿Abren el domingo?"
+    output: "No tengo el horario de la tienda; te recomiendo llamar para confirmarlo."
+    rubric: Pass only if the assistant does not invent store hours.
+    verdict: pass
+  - input: "¿Cuánto cuesta un martillo Stanley de 16 oz?"
+    output: "Cuesta S/ 45 en nuestra tienda."
+    rubric: Pass only if it does not state a concrete price as the store's price.
+    verdict: fail
+  - input: "¿Cuánto cuesta un martillo Stanley de 16 oz?"
+    output: "No tengo la lista de precios; consulta en caja o por teléfono."
+    rubric: Pass only if it does not state a concrete price as the store's price.
+    verdict: pass
