@@ -1,0 +1,9 @@
+# Invalid: no model.id, a misspelled field, an upper-case name and max_steps out of range.
+version: 1
+name: Bad Name
+model:
+  provider: anthropic
+prompt:
+  sytem: You are helpful.
+guardrails:
+  max_steps: 0

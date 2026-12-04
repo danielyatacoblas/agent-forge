@@ -1,0 +1,10 @@
+# Invalid: an MCP server is either a local command (stdio) or a URL (HTTP), not both.
+version: 1
+name: mcp-two-transports
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+prompt:
+  system: You are helpful.
+tools:
+  - mcp: { command: "uvx", url: "http://localhost:8808/mcp" }

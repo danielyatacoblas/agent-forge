@@ -1,0 +1,151 @@
+{
+  "id": "support-bot-es",
+  "title": "Soporte con herramientas MCP (producto y stock)",
+  "source": "ollama:qwen3:4b",
+  "input": "¿Tienen martillos? ¿Cuántos quedan?",
+  "steps": [
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "started_ms": 0,
+      "duration_ms": 160388,
+      "tokens_in": 417,
+      "tokens_out": 543,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "",
+      "data": {
+        "stop_reason": "tool_use",
+        "thinking": "Okay, the user is asking if they have hammers and how many are left. Let me break this down.\n\nFirst, they want to know if the store has hammers. In the tools provided, the buscar_producto function can search by name or SKU. So I need to call that with \"martillos\" as the query to get the product details, including SKU and price.\n\nOnce I have the SKU from the product search, I can then use the stock function to check the stock count for that SKU. The user also wants to know the quantity remaining, so stock is necessary here.\n\nWait, the user is in Spanish, so the product name is \"martillos\". The function buscar_producto takes a query string. Let me make sure I use the correct term. In Spanish, \"martillo\" is singular, but the user said \"martillos\" which is plural. But the product name might be registered as \"martillo\" in the system. Hmm, but the tool might handle it. Let me proceed with \"martillos\" as the query.\n\nSo first step: call buscar_producto with query \"martillos\". That should return the SKU, name, and price. Then, use the stock function with the SKU obtained to get the stock count.\n\nI need to make two tool calls here. First, buscar_producto to find the product, then stock with the SKU from that result.\n\nWait, but the user is asking \"¿Tienen martillos? ¿Cuántos quedan?\" So they want to know if they have hammers (stock) and the quantity left.\n\nSo the plan is: first, find the product name and SKU for martillos using buscar_producto. Then check stock with that SKU.\n\nLet me structure the tool calls step by step.\n\nFirst tool call: buscar_producto with query \"martillos\".\n\nAssuming the response gives a SKU like MART-10, then second tool call: stock with sku \"MART-10\".\n\nBut in the current step, I need to make the first tool call. The user's question requires two steps, but the assistant should make the necessary tool calls.\n\nSo in the response, I should generate the first tool call in the tool_call XML tags.\n\nWait, the instructions say: For each function call, return a json object within tool_call tags.\n\nSo I need to output the first tool call here. The user's question is two parts: existence and stock. So first get the product info.\n\nSo the first tool call is buscar_producto with query \"martillos\".\n\nLet me write that in JSON.",
+        "tool_calls": [
+          "buscar_producto"
+        ]
+      }
+    },
+    {
+      "type": "tool_call",
+      "provider": null,
+      "model": null,
+      "started_ms": 160389,
+      "duration_ms": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "buscar_producto",
+      "data": {
+        "id": "call_baquwlzh",
+        "arguments": {
+          "query": "martillos"
+        },
+        "approved": true
+      }
+    },
+    {
+      "type": "tool_result",
+      "provider": null,
+      "model": null,
+      "started_ms": 160389,
+      "duration_ms": 192,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "MART-16: Martillo de carpintero 16 oz (S/ 32.90)",
+      "data": {
+        "id": "call_baquwlzh",
+        "is_error": false
+      }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "started_ms": 160581,
+      "duration_ms": 63060,
+      "tokens_in": 475,
+      "tokens_out": 266,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "",
+      "data": {
+        "stop_reason": "tool_use",
+        "thinking": "Okay, the user is asking if we have hammers and how many are left. I called the buscar_producto function with \"martillos\" and got the response MART-16: Martillo de carpintero 16 oz (S/ 32.90). Now I need to check the stock for this SKU.\n\nSo next step is to use the stock function with sku MART-16. Let me make sure the SKU is correct from the product search result. The product listed is MART-16, so that's the SKU. \n\nI'll call stock with sku MART-16 to get the current stock count. Once I have that, I can tell the user how many hammers are left. Let me structure the response in three sentences or less in Spanish.\n\nWait, the user asked two things: if we have martillos and how many. The product search shows we have MART-16, so the answer is yes. Then the stock function will give the quantity. Need to make sure to mention both parts.\n\nSo first, confirm that martillos are available (MART-16), then check stock. Let me call the stock function now.",
+        "tool_calls": [
+          "stock"
+        ]
+      }
+    },
+    {
+      "type": "tool_call",
+      "provider": null,
+      "model": null,
+      "started_ms": 223641,
+      "duration_ms": 0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "stock",
+      "data": {
+        "id": "call_cjwfqptg",
+        "arguments": {
+          "sku": "MART-16"
+        },
+        "approved": true
+      }
+    },
+    {
+      "type": "tool_result",
+      "provider": null,
+      "model": null,
+      "started_ms": 223641,
+      "duration_ms": 12,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "MART-16: 14 unidades en stock",
+      "data": {
+        "id": "call_cjwfqptg",
+        "is_error": false
+      }
+    },
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "qwen3:4b",
+      "started_ms": 223653,
+      "duration_ms": 549924,
+      "tokens_in": 522,
+      "tokens_out": 814,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "Sí, tenemos martillos. El producto MART-16 tiene 14 unidades en stock. ¿Necesitas más información?",
+      "data": {
+        "stop_reason": "end_turn",
+        "thinking": "Okay, let me break this down. The user asked if we have hammers and how many are left.\n\nFirst, I called the buscar_producto function with \"martillos\" to find the product. The response was MART-16: Martillo de carpintero 16 oz (S/ 32.90). So that's the product they're interested in.\n\nThen, I used the stock function with SKU MART-16 to check the stock. The response says there are 14 units in stock.\n\nNow, I need to present this info in Spanish, in three sentences or less. The user wants to know if we have hammers (which we do, MART-16) and the stock count.\n\nSo the answer should be: Sí, tenemos martillos. El modelo MART-16 tiene 14 unidades en stock. Puedes comprarlos en nuestra ferretería.\n\nWait, but the user asked \"¿Tienen martillos? ¿Cuántos quedan?\" so the answer is yes, and the stock is 14. Need to make sure it's concise and in three sentences max.\n\nLet me check the tools again. The product is MART-16, price is S/32.90, stock is 14. The answer should mention the product name, stock, and maybe the price? But the user didn't ask for price, just if they have and how many. So maybe just the stock count.\n\nWait the user's question is \"¿Tienen martillos? ¿Cuántos quedan?\" So answer: Sí, tenemos martillos (MART-16) con 14 unidades en stock. That's two sentences. But the instruction says three sentences or less. Maybe add a third sentence for the price? Wait the user didn't ask for price, so better to stick to the question.\n\nWait the example response from the tool says \"MART-16: 14 unidades en stock\". So the answer should be in Spanish: Sí, tenemos martillos. El producto MART-16 tiene 14 unidades en stock. Puedes adquirirlos en nuestra tienda.\n\nBut the user might not need the product code. Maybe better to say \"Sí, tenemos martillos. Actualmente quedan 14 unidades en stock.\" That's two sentences. But the instruction says three or less. So maybe two sentences is okay.\n\nWait the user asked in Spanish, so the answer must be in Spanish. Let me check the previous tool responses.\n\nThe product name is \"Martillo de carpintero 16 oz\" but the user just said \"martillos\", so the answer should refer to the product as martillos.\n\nSo the answer would be: Sí, tenemos martillos. El modelo MART-16 cuenta con 14 unidades en stock. ¿Necesitas más información?\n\nBut the user didn't ask for more info, so maybe just two sentences. Let me check the exact tools response. The stock response says \"MART-16: 14 unidades en stock\". So the answer is: Sí, tenemos martillos. El producto MART-16 tiene 14 unidades en stock.\n\nWait, but the user might not need the SKU. However, the tool response specifies the SKU, so it's better to mention it for clarity.\n\nAlternatively, in Spanish, \"Sí, tenemos martillos. Actualmente hay 14 unidades en stock del modelo MART-16.\"\n\nYes, that's two sentences. The user asked \"¿Cuántos quedan?\" so the answer is 14. So the response should be concise.\n\nI think that's it. Let me write it in Spanish in two sentences as per the instructions."
+      }
+    }
+  ],
+  "output": "Sí, tenemos martillos. El producto MART-16 tiene 14 unidades en stock. ¿Necesitas más información?",
+  "metrics": {
+    "latency_ms": 773577,
+    "ttft_ms": 10002,
+    "tokens_total": 3037,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost": {
+      "label": "estimate",
+      "description": "Same token counts priced at anthropic/claude-haiku-5-5 list price. Not a real call.",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "cost_usd_estimated": 0.0009529,
+      "price_source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-11-05",
+        "verified": true
+      }
+    }
+  }
+}
