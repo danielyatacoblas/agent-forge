@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "CacheSpec": {
+      "additionalProperties": false,
+      "description": "Prompt caching. Only valid when the provider supports it.",
+      "properties": {
+        "system": {
+          "description": "Cache lifetime for the system prompt.",
+          "enum": [
+            "5m",
+            "1h"
+          ],
+          "title": "System",
+          "type": "string"
+        }
+      },
+      "required": [
+        "system"
+      ],
+      "title": "CacheSpec",
+      "type": "object"
+    },
+    "EvalsSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "description": "Path to the eval cases file.",
+          "minLength": 1,
+          "title": "Cases",
+          "type": "string"
+        },
+        "judge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JudgeSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gate": {
+          "$ref": "#/$defs/GateSpec"
+        }
+      },
+      "required": [
+        "cases"
+      ],
+      "title": "EvalsSpec",
+      "type": "object"
+    },
+    "GateSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "pass_rate": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Pass Rate",
+          "type": "number"
+        },
+        "max_usd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Usd"
+        }
+      },
+      "title": "GateSpec",
+      "type": "object"
+    },
+    "GuardrailsSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "max_steps": {
+          "default": 8,
+          "description": "Model calls per run.",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Steps",
+          "type": "integer"
+        },
+        "max_usd_per_run": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Usd Per Run"
+        },
+        "allow_hosts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allow Hosts",
+          "type": "array"
+        },
+        "require_approval": {
+          "description": "Tool names that need a human yes before running.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Require Approval",
+          "type": "array"
+        },
+        "tool_output_max_chars": {
+          "default": 20000,
+          "minimum": 100,
+          "title": "Tool Output Max Chars",
+          "type": "integer"
+        },
+        "max_output_chars": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Output Chars"
+        },
+        "deny_patterns": {
+          "description": "Regexes the final answer must not match.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Deny Patterns",
+          "type": "array"
+        }
+      },
+      "title": "GuardrailsSpec",
+      "type": "object"
+    },
+    "JudgeSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "anthropic",
+            "gemini-vertex",
+            "deepseek-vertex",
+            "ollama",
+            "fake"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "id"
+      ],
+      "title": "JudgeSpec",
+      "type": "object"
+    },
+    "McpServerSpec": {
+      "additionalProperties": false,
+      "description": "An MCP server: either a local process (stdio) or a streamable HTTP endpoint.",
+      "oneOf": [
+        {
+          "required": [
+            "command"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ],
+      "properties": {
+        "command": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Command"
+        },
+        "args": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Env",
+          "type": "object"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "pattern": "^https?://",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "title": "McpServerSpec",
+      "type": "object"
+    },
+    "MemorySpec": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "window",
+          "description": "none: no history. window: last max_turns turns. summary: window plus a model-written summary of older turns.",
+          "enum": [
+            "none",
+            "window",
+            "summary"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "max_turns": {
+          "default": 10,
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        }
+      },
+      "title": "MemorySpec",
+      "type": "object"
+    },
+    "ModelSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "description": "Which adapter runs the agent.",
+          "enum": [
+            "anthropic",
+            "gemini-vertex",
+            "deepseek-vertex",
+            "ollama",
+            "fake"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "id": {
+          "description": "Model id as the provider names it.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "max_tokens": {
+          "default": 1024,
+          "maximum": 128000,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "cache": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CacheSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "vertex": {
+          "default": false,
+          "description": "anthropic only: call Claude through Vertex AI (AnthropicVertex) instead of the first-party API.",
+          "title": "Vertex",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "provider",
+        "id"
+      ],
+      "title": "ModelSpec",
+      "type": "object"
+    },
+    "PromptSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "description": "System prompt text, or a path to a file when the value starts with './' or '../' (resolved relative to the agent.yaml).",
+          "minLength": 1,
+          "title": "System",
+          "type": "string"
+        }
+      },
+      "required": [
+        "system"
+      ],
+      "title": "PromptSpec",
+      "type": "object"
+    },
+    "ToolSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "mcp": {
+          "$ref": "#/$defs/McpServerSpec"
+        }
+      },
+      "required": [
+        "mcp"
+      ],
+      "title": "ToolSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One agent, declared once, portable across providers.",
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "Spec version. Only 1 exists.",
+      "title": "Version",
+      "type": "integer"
+    },
+    "name": {
+      "description": "Lowercase letters, digits and '-'.",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelSpec"
+    },
+    "prompt": {
+      "$ref": "#/$defs/PromptSpec"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/ToolSpec"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "memory": {
+      "$ref": "#/$defs/MemorySpec"
+    },
+    "guardrails": {
+      "$ref": "#/$defs/GuardrailsSpec"
+    },
+    "evals": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EvalsSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "model",
+    "prompt"
+  ],
+  "title": "Agent Forge agent spec",
+  "type": "object"
+}

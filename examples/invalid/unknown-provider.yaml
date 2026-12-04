@@ -1,0 +1,9 @@
+# Invalid: 'openai' is not a supported provider; 'max_tokens' is not a number.
+version: 1
+name: bad-provider
+model:
+  provider: openai
+  id: gpt-x
+  max_tokens: lots
+prompt:
+  system: You are helpful.
