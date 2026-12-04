@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.pyright/
+
+# Secrets: never commit real credentials
+.env
+.env.*
+!.env.example
+
+# Local data
+*.sqlite
+*.db
+.forge/
+
+# Coverage
+.coverage
+coverage.xml
+htmlcov/
