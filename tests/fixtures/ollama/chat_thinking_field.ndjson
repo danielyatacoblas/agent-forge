@@ -1,0 +1,4 @@
+{"model":"deepseek-r1:8b","created_at":"2026-12-03T15:00:00.000Z","message":{"role":"assistant","content":"","thinking":"El usuario saluda."},"done":false}
+{"model":"deepseek-r1:8b","created_at":"2026-12-03T15:00:00.040Z","message":{"role":"assistant","content":"","thinking":" Respondo breve."},"done":false}
+{"model":"deepseek-r1:8b","created_at":"2026-12-03T15:00:00.080Z","message":{"role":"assistant","content":"Hola."},"done":false}
+{"model":"deepseek-r1:8b","created_at":"2026-12-03T15:00:00.120Z","message":{"role":"assistant","content":""},"done":true,"done_reason":"stop","prompt_eval_count":10,"eval_count":30}

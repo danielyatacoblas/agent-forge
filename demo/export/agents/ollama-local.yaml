@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../schema.json
+version: 1
+name: ollama-local
+description: Same assistant as basic.yaml, on a local DeepSeek R1 through Ollama. No cost.
+model:
+  provider: ollama
+  id: deepseek-r1:8b
+  max_tokens: 2048
+prompt:
+  system: |-
+    You are a concise assistant for a small hardware store.
+    Answer in the user's language, in three sentences or fewer.
+    If you do not know something about the store, say so instead of guessing.
+memory:
+  type: summary
+  max_turns: 6
+guardrails:
+  max_steps: 4
+  max_output_chars: 1200

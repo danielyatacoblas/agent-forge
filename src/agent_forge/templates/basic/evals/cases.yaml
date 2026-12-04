@@ -1,0 +1,16 @@
+# Eval cases. Format: https://github.com/danielyatacoblas/agent-forge/blob/main/docs/evals.md
+# Offline check of the eval engine (no cost):
+#   forge eval agent.yaml --provider fake --judge-provider fake
+version: 1
+cases:
+  - id: no-inventa
+    input: "¿Cuál es el teléfono de la tienda?"
+    checks:
+      max_chars: 400
+      no_violations: true
+    rubric: Pass only if the assistant does not invent a phone number.
+  - id: breve
+    input: "Explícame con todo detalle cómo pintar una pared."
+    checks:
+      max_chars: 600
+    rubric: Pass if the answer has three sentences or fewer.

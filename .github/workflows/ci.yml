@@ -1,0 +1,38 @@
+# CI: lint, types, unit + integration tests, offline evals and demo export.
+# No secrets and no paid model calls: every provider is mocked or the `fake` adapter.
+# Action versions not re-verified on 2026-12-03; check them before the first push.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pyright
+      - run: uv run pytest
+      - name: Validate examples
+        run: uv run forge validate examples/*.yaml
+      - name: Offline eval gate (fake agent and judge)
+        run: uv run forge eval examples/basic-evals.yaml --provider fake --judge-provider fake
+      - name: Demo export (synthetic traces only)
+        run: uv run forge demo export && test -f demo/export/manifest.json
+      - name: Dependency audit
+        run: uvx pip-audit --strict --progress-spinner off -r <(uv export --frozen --all-extras --no-hashes --no-emit-project)

@@ -1,0 +1,12 @@
+# Invalid: the hosted DeepSeek API is blocked by data policy (use deepseek-vertex or ollama).
+version: 1
+name: blocked-host
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+prompt:
+  system: You are helpful.
+tools:
+  - mcp: { url: "https://api.deepseek.com/mcp" }
+guardrails:
+  allow_hosts: [api.anthropic.com, api.deepseek.com]

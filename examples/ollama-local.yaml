@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../schemas/agent.schema.json
+# Free local run: needs Ollama (`ollama serve`) and the model pulled.
+version: 1
+name: ollama-local
+description: Same assistant as basic.yaml, on a local DeepSeek R1 through Ollama. No cost.
+model:
+  provider: ollama
+  id: deepseek-r1:8b
+  max_tokens: 2048
+prompt:
+  system: ./prompts/basic.md
+memory: { type: summary, max_turns: 6 }
+guardrails:
+  max_steps: 4
+  max_output_chars: 1200

@@ -1,0 +1,42 @@
+{
+  "id": "basic-faq-es",
+  "title": "Pregunta simple sin herramientas",
+  "source": "ollama:deepseek-r1:8b",
+  "input": "¿Abren el domingo?",
+  "steps": [
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "deepseek-r1:8b",
+      "started_ms": 0,
+      "duration_ms": 65276,
+      "tokens_in": 49,
+      "tokens_out": 191,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "\nSí, el domingo abrimos de las 9:00 a las 13:00.",
+      "data": {
+        "stop_reason": "end_turn"
+      }
+    }
+  ],
+  "output": "\nSí, el domingo abrimos de las 9:00 a las 13:00.",
+  "metrics": {
+    "latency_ms": 65276,
+    "ttft_ms": 3968,
+    "tokens_total": 240,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost": {
+      "label": "estimate",
+      "description": "Same token counts priced at anthropic/claude-haiku-5-5 list price. Not a real call.",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "cost_usd_estimated": 0.0001004,
+      "price_source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-11-05",
+        "verified": true
+      }
+    }
+  }
+}
