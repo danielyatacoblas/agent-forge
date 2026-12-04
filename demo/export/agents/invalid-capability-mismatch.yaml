@@ -1,0 +1,9 @@
+# Invalid: Ollama has no prompt caching, and DeepSeek-on-Vertex tool calling is unverified.
+version: 1
+name: no-cache-on-ollama
+model:
+  provider: ollama
+  id: deepseek-r1:8b
+  cache: { system: 5m }
+prompt:
+  system: You are helpful.

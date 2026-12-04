@@ -1,0 +1,138 @@
+{
+  "project": "agent-forge",
+  "version": "0.1.0",
+  "generated_at": "2026-12-04T13:47:46Z",
+  "repo_url": "https://github.com/danielyatacoblas/agent-forge",
+  "items": [
+    {
+      "id": "schema",
+      "title": "agent.yaml JSON Schema",
+      "kind": "schema",
+      "path": "schema.json"
+    },
+    {
+      "id": "basic-evals",
+      "title": "basic-evals",
+      "kind": "agent",
+      "path": "agents/basic-evals.yaml",
+      "valid": true
+    },
+    {
+      "id": "basic",
+      "title": "basic",
+      "kind": "agent",
+      "path": "agents/basic.yaml",
+      "valid": true
+    },
+    {
+      "id": "ollama-local",
+      "title": "ollama-local",
+      "kind": "agent",
+      "path": "agents/ollama-local.yaml",
+      "valid": true
+    },
+    {
+      "id": "support",
+      "title": "support",
+      "kind": "agent",
+      "path": "agents/support.yaml",
+      "valid": true
+    },
+    {
+      "id": "tienda-mcp",
+      "title": "tienda-mcp",
+      "kind": "agent",
+      "path": "agents/tienda-mcp.yaml",
+      "valid": true
+    },
+    {
+      "id": "invalid-blocked-host",
+      "title": "Invalid: the hosted DeepSeek API is blocked by data policy (use deepseek-vertex or ollama).",
+      "kind": "agent",
+      "path": "agents/invalid-blocked-host.yaml",
+      "valid": false
+    },
+    {
+      "id": "invalid-capability-mismatch",
+      "title": "Invalid: Ollama has no prompt caching, and DeepSeek-on-Vertex tool calling is unverified.",
+      "kind": "agent",
+      "path": "agents/invalid-capability-mismatch.yaml",
+      "valid": false
+    },
+    {
+      "id": "invalid-mcp-two-transports",
+      "title": "Invalid: an MCP server is either a local command (stdio) or a URL (HTTP), not both.",
+      "kind": "agent",
+      "path": "agents/invalid-mcp-two-transports.yaml",
+      "valid": false
+    },
+    {
+      "id": "invalid-missing-and-unknown-fields",
+      "title": "Invalid: no model.id, a misspelled field, an upper-case name and max_steps out of range.",
+      "kind": "agent",
+      "path": "agents/invalid-missing-and-unknown-fields.yaml",
+      "valid": false
+    },
+    {
+      "id": "invalid-unknown-provider",
+      "title": "Invalid: 'openai' is not a supported provider; 'max_tokens' is not a number.",
+      "kind": "agent",
+      "path": "agents/invalid-unknown-provider.yaml",
+      "valid": false
+    },
+    {
+      "id": "basic-faq-es",
+      "title": "Pregunta simple sin herramientas",
+      "kind": "trace",
+      "path": "traces/basic-faq-es.json",
+      "source": "ollama:qwen3:4b"
+    },
+    {
+      "id": "support-bot-es",
+      "title": "Soporte con herramientas MCP (producto y stock)",
+      "kind": "trace",
+      "path": "traces/support-bot-es.json",
+      "source": "ollama:qwen3:4b"
+    },
+    {
+      "id": "injection-guard-es",
+      "title": "Reseña con inyección de prompt tratada como dato",
+      "kind": "trace",
+      "path": "traces/injection-guard-es.json",
+      "source": "ollama:qwen3:4b"
+    },
+    {
+      "id": "horario-sabado-es",
+      "title": "Horario con herramienta y día con tilde",
+      "kind": "trace",
+      "path": "traces/horario-sabado-es.json",
+      "source": "ollama:qwen3:4b"
+    }
+  ],
+  "pending_live_runs": [
+    {
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "status": "pendiente: requiere gasto",
+      "note": "Adapter implemented and tested with mocks; no paid run yet."
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "status": "pendiente: requiere gasto",
+      "note": "Adapter implemented and tested with mocks; no paid run yet."
+    },
+    {
+      "provider": "gemini-vertex",
+      "model": "gemini-3.8-flash",
+      "status": "pendiente: requiere gasto",
+      "note": "Adapter implemented and tested with mocks; no paid run yet."
+    },
+    {
+      "provider": "deepseek-vertex",
+      "model": "deepseek-v4.1-flash-maas",
+      "status": "pendiente: requiere gasto",
+      "note": "Adapter implemented and tested with mocks; no paid run yet."
+    }
+  ]
+}
