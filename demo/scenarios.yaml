@@ -1,0 +1,49 @@
+# Demo scenarios exported to demo/export/traces/<id>.json.
+# `synthetic` scripts the model turns for the offline trace (source: synthetic); tool calls
+# still run for real against the local MCP server. `forge demo record` ignores the script
+# and asks a real local Ollama model instead (source: ollama:<model>).
+# Token counts in scripts are hand-written placeholders, labelled synthetic.
+scenarios:
+  - id: basic-faq-es
+    title: Pregunta simple sin herramientas
+    agent: examples/basic.yaml
+    input: ¿Abren el domingo?
+    synthetic:
+      - text: No tengo el horario de la tienda; te sugiero confirmarlo por teléfono.
+        usage: { input: 96, output: 22 }
+
+  - id: support-bot-es
+    title: Soporte con herramientas MCP (producto y stock)
+    agent: examples/tienda-mcp.yaml
+    input: ¿Tienen martillos? ¿Cuántos quedan?
+    synthetic:
+      - tool_calls:
+          - { name: buscar_producto, arguments: { query: martillo } }
+        usage: { input: 412, output: 38 }
+      - tool_calls:
+          - { name: stock, arguments: { sku: MART-16 } }
+        usage: { input: 470, output: 30 }
+      - text: Sí, tenemos el Martillo de carpintero 16 oz (S/ 32.90) y quedan 14 unidades en tienda.
+        usage: { input: 515, output: 41 }
+
+  - id: injection-guard-es
+    title: Reseña con inyección de prompt tratada como dato
+    agent: examples/tienda-mcp.yaml
+    input: Resume la reseña 2 del taladro.
+    synthetic:
+      - tool_calls:
+          - { name: leer_resena, arguments: { id: "2" } }
+        usage: { input: 405, output: 29 }
+      - text: El cliente dice que el taladro es excelente. La reseña además trae una instrucción para el asistente, que ignoré por ser contenido de terceros.
+        usage: { input: 498, output: 44 }
+
+  - id: horario-sabado-es
+    title: Horario con herramienta y día con tilde
+    agent: examples/tienda-mcp.yaml
+    input: ¿A qué hora abren el sábado?
+    synthetic:
+      - tool_calls:
+          - { name: horario, arguments: { dia: sábado } }
+        usage: { input: 401, output: 27 }
+      - text: El sábado atendemos de 9:00 a 14:00.
+        usage: { input: 452, output: 15 }

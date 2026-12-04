@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {"text": "El usuario saluda; respondo breve.", "thought": true},
+          {"text": "Hola, ¿en qué te ayudo?", "thoughtSignature": "c2lnLWZpeHR1cmU="}
+        ]
+      },
+      "finishReason": "STOP",
+      "avgLogprobs": -0.12
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 1020,
+    "candidatesTokenCount": 9,
+    "cachedContentTokenCount": 900,
+    "thoughtsTokenCount": 25,
+    "totalTokenCount": 1054,
+    "trafficType": "ON_DEMAND"
+  },
+  "modelVersion": "gemini-3.8-flash",
+  "createTime": "2026-12-03T15:04:05.123456Z",
+  "responseId": "resp_fixture_01"
+}

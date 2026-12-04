@@ -1,0 +1,31 @@
+# Local stack at $0: the Agent Forge API plus an optional local Ollama.
+#   docker compose -f infra/docker-compose.yml up --build                    # API only
+#   docker compose -f infra/docker-compose.yml --profile ollama up --build   # API + Ollama
+# Set FORGE_API_TOKEN (16+ chars) in infra/.env or your shell. Never commit it.
+services:
+  forge:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FORGE_API_TOKEN: ${FORGE_API_TOKEN:?set FORGE_API_TOKEN (16+ characters)}
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_TIMEOUT: "900"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  ollama-models:

@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../schema.json
+version: 1
+name: basic
+description: Minimal agent with no tools. Runs on Claude Haiku 5.5 by default.
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+  max_tokens: 2048
+prompt:
+  system: |-
+    You are a concise assistant for a small hardware store.
+    Answer in the user's language, in three sentences or fewer.
+    If you do not know something about the store, say so instead of guessing.
+memory:
+  type: window
+  max_turns: 10
+guardrails:
+  max_steps: 4
+  max_usd_per_run: 0.01
+  allow_hosts:
+  - api.anthropic.com

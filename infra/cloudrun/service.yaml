@@ -1,0 +1,34 @@
+# Cloud Run service template. NOT APPLIED: deploying needs a GCP project and billing approval.
+#   gcloud run services replace infra/cloudrun/service.yaml --region us-central1
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: agent-forge
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "2"
+    spec:
+      serviceAccountName: agent-forge-run@PROJECT_ID.iam.gserviceaccount.com
+      containerConcurrency: 10
+      timeoutSeconds: 300
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/agent-forge/agent-forge:0.1.0
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          env:
+            - name: GOOGLE_CLOUD_PROJECT
+              value: PROJECT_ID
+            - name: GOOGLE_CLOUD_LOCATION
+              value: global
+            - name: FORGE_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: forge-api-token
+                  key: latest

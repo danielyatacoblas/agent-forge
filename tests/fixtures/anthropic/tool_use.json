@@ -1,0 +1,13 @@
+{
+  "id": "msg_fixture_02",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-5-5",
+  "content": [
+    {"type": "text", "text": "Busco el stock."},
+    {"type": "tool_use", "id": "toolu_01", "name": "buscar_stock", "input": {"sku": "MART-16"}}
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "usage": {"input_tokens": 200, "output_tokens": 40, "cache_read_input_tokens": 900}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "horario-sabado-es",
+  "title": "Horario con herramienta y día con tilde",
+  "source": "ollama:deepseek-r1:8b",
+  "input": "¿A qué hora abren el sábado?",
+  "steps": [
+    {
+      "type": "llm",
+      "provider": "ollama",
+      "model": "deepseek-r1:8b",
+      "started_ms": 0,
+      "duration_ms": 113001,
+      "tokens_in": 99,
+      "tokens_out": 333,
+      "cost_usd_estimated": 0.0,
+      "price_source": null,
+      "content": "\nSegún la herramienta de horario, la tienda abre los sábados de 9:00 AM a 1:00 PM y de 3:00 PM a 7:00 PM. Recuerda que hay una pausa de almuerzo de 1:00 PM a 3:00 PM.",
+      "data": {
+        "stop_reason": "end_turn"
+      }
+    }
+  ],
+  "output": "\nSegún la herramienta de horario, la tienda abre los sábados de 9:00 AM a 1:00 PM y de 3:00 PM a 7:00 PM. Recuerda que hay una pausa de almuerzo de 1:00 PM a 3:00 PM.",
+  "metrics": {
+    "latency_ms": 113001,
+    "ttft_ms": 4007,
+    "tokens_total": 432,
+    "cost_usd_estimated": 0.0,
+    "equivalent_cost": {
+      "label": "estimate",
+      "description": "Same token counts priced at anthropic/claude-haiku-5-5 list price. Not a real call.",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "cost_usd_estimated": 0.0001764,
+      "price_source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "checked": "2026-11-05",
+        "verified": true
+      }
+    }
+  }
+}

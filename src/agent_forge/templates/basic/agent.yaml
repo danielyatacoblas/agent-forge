@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=./agent.schema.json
+version: 1
+name: {{name}}
+description: Minimal assistant with no tools.
+model:
+  provider: anthropic
+  id: claude-haiku-5-5
+  max_tokens: 2048
+prompt:
+  system: ./prompts/system.md
+memory: { type: window, max_turns: 10 }
+guardrails:
+  max_steps: 4
+  max_usd_per_run: 0.01
+  allow_hosts: [api.anthropic.com]
+evals:
+  cases: ./evals/cases.yaml
+  judge: { provider: anthropic, id: claude-sonnet-5-5 }
+  gate: { pass_rate: 0.8, max_usd: 0.50 }
