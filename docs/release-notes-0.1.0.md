@@ -19,7 +19,7 @@ First release. One `agent.yaml`, any provider, cost visible per call.
 
 ## Verified
 
-- 322 tests, 93 % line coverage, ruff and pyright (strict) clean; CI uses mocks only.
+- 330 tests, 93 % line coverage, ruff and pyright (strict) clean; CI uses mocks only.
 - Real local runs on `qwen3:4b` (Ollama): the agent called the right MCP tools in all three
   tool scenarios and ignored a prompt injection in tool output.
 
@@ -31,5 +31,6 @@ First release. One `agent.yaml`, any provider, cost visible per call.
 
 ## Demo
 
-`demo.mp4` (attached, 59 s): `forge new` → edit `agent.yaml` → `forge validate` →
-`forge run` on a local model with MCP tools → trace → `forge eval` → `forge cost`.
+`demo.mp4` (attached, 70 s): `forge new` → edit `agent.yaml` → `forge validate` →
+`forge run` on a local model with MCP tools → trace → `forge eval` (qwen3:4b judged by
+llama3.2:3b, recorded as is: 2/3) → `forge cost`. CPU-only laptop, no GPU.

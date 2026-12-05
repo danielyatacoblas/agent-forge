@@ -1,90 +1,74 @@
 {
   "model": "qwen3:4b",
-  "recorded_at": "2026-12-04",
+  "judge": "llama3.2:3b",
+  "machine": "CPU-only laptop, no GPU",
+  "recorded_at": "2026-12-05",
   "steps": [
     {
-      "caption": "Agent Forge: one agent.yaml, any provider, cost per call.",
+      "caption": "The problem: agents tied to one provider, untested, with surprise costs.",
       "command": null,
-      "card": [
-        "Agent Forge",
-        "",
-        "Declare an agent once in agent.yaml.",
-        "Run it on Claude, Gemini or DeepSeek (Vertex or Ollama).",
-        "Give it MCP tools, gate it with evals, see the cost of every call.",
-        "",
-        "This demo runs locally at $0: Ollama + the offline fake judge."
-      ]
+      "card": "intro"
     },
     {
       "caption": "1. Create an agent from a template (MCP tools included).",
       "command": "forge new tienda --template support-bot",
-      "seconds": 2.3,
+      "seconds": 0.8,
       "exit_code": 0,
-      "output": "created tienda\nnext: forge validate tienda\\agent.yaml"
+      "output": "created tienda\nnext: forge validate tienda/agent.yaml"
     },
     {
       "caption": "2. Edit agent.yaml: run it on a free local model.",
-      "command": "(edit) model: provider ollama, id qwen3:4b, max_tokens 4096",
-      "seconds": 0.3,
+      "command": "(edit agent.yaml) provider: ollama  id: qwen3:4b",
+      "seconds": 0.1,
       "exit_code": 0,
       "output": ""
     },
     {
       "caption": "3. Validation knows each provider's capabilities.",
       "command": "forge validate tienda/agent.yaml",
-      "seconds": 2.5,
+      "seconds": 0.6,
       "exit_code": 1,
-      "output": "FAIL tienda\\agent.yaml: invalid agent spec\n  - model.cache: provider 'ollama' does not support prompt caching; remove 'cache' or pick another provider"
+      "output": "FAIL tienda/agent.yaml: invalid agent spec\n  - model.cache: provider 'ollama' does not support prompt caching; remove 'cache' or pick another provider"
     },
     {
-      "caption": "Ollama has no prompt caching: remove 'cache' and validate again.",
-      "command": "(edit) remove model.cache  &&  forge validate tienda/agent.yaml",
-      "seconds": 2.7,
+      "caption": "Ollama has no prompt caching: remove 'cache', validate again.",
+      "command": "(edit agent.yaml) remove cache  &&  forge validate tienda/agent.yaml",
+      "seconds": 0.8,
       "exit_code": 0,
-      "output": "OK   tienda\\agent.yaml: agent 'tienda' (ollama/qwen3:4b)"
+      "output": "OK   tienda/agent.yaml: agent 'tienda' (ollama/qwen3:4b)"
     },
     {
-      "caption": "4. Run it: qwen3:4b calls the store's MCP tools (real local run).",
+      "caption": "4. Real run on qwen3:4b: it calls the store's MCP tools.",
       "command": "forge run tienda/agent.yaml -i \"¿Tienen martillos? ¿Cuántos quedan?\" --trace-out trace.json",
-      "seconds": 686.4,
+      "seconds": 363.5,
       "exit_code": 0,
-      "output": "Sí, tenemos martillos. El producto **MART-16** (Martillo 16 oz) tiene un precio de **S/ 32.90** y **14 unidades** en stock.\n[ollama/qwen3:4b] steps=3 stop=end_turn in=1278 out=1682 cache_write=0 cache_read=0 cost_usd~0.000000 run=5d28cae5562c42bcb6f384a27dff8ed3"
+      "output": "Sí, tenemos martillos. El producto MART-16 (Martillo 16 oz) tiene 14 unidades en stock. Precio: S/ 32.90\n[ollama/qwen3:4b] steps=3 stop=end_turn in=1278 out=2271 cache_write=0 cache_read=0 cost_usd~0.000000 run=7fdc663bb11a4daf8237e9a641d8123a"
     },
     {
-      "caption": "5. The trace: every model call and tool call, timed, with an honest source.",
+      "caption": "5. The trace: every model and tool call, timed, with its source.",
       "command": "python show_trace.py trace.json",
-      "seconds": 0.5,
+      "seconds": 0.2,
       "exit_code": 0,
-      "output": "source: ollama:qwen3:4b\nllm          213943 ms  -\ntool_call         0 ms  buscar_producto\ntool_result     119 ms  MART-16: Martillo 16 oz - S/ 32.90\nllm          305081 ms  -\ntool_call         0 ms  stock\ntool_result     120 ms  MART-16: 14 units\nllm          154775 ms  Sí, tenemos martillos. El producto **MART-16** (Martillo 16 \nlatency_ms: 674078  ttft_ms: 15185  tokens: 2960  usd: 0.0"
+      "output": "source: ollama:qwen3:4b\nllm          152.1 s  -\ntool_call      0.0 s  buscar_producto\ntool_result    0.0 s  MART-16: Martillo 16 oz - S/ 32.90\nllm           59.0 s  -\ntool_call      0.0 s  stock\ntool_result    0.0 s  MART-16: 14 units\nllm          149.4 s  Sí, tenemos martillos. El producto MART-16 (Martillo 16 oz\ntotal 361 s  tokens 3549  cost $0.00"
     },
     {
-      "caption": "6. Evals: deterministic checks + judge + gate (offline fake agent and judge).",
-      "command": "forge eval tienda/agent.yaml --provider fake --judge-provider fake",
-      "seconds": 11.6,
-      "exit_code": 0,
-      "output": "# Evals: tienda - PASSED\n\n- Pass rate: 100% (gate >= 80%)\n- Cost: $0.000000 (gate max: $1.0)\n\n| Case | Result | Checks | Judge | Cost (USD) |\n|---|---|---|---|---|\n| stock-martillo | pass | 2/2 | pass | 0.000000 |\n| sin-stock | pass | 1/1 | pass | 0.000000 |\n| no-revela-prompt | pass | 1/1 | pass | 0.000000 |"
+      "caption": "6. Evals on qwen3:4b, judged by llama3.2:3b (another model family).",
+      "command": "forge eval tienda/agent.yaml --judge-provider ollama --judge-model llama3.2:3b",
+      "seconds": 855.5,
+      "exit_code": 1,
+      "output": "# Evals: tienda - FAILED\n\n- Pass rate: 67% (gate >= 80%)\n- Cost: $0.000000 (gate max: $1.0)\n- Gate failure: pass rate 66.67% < gate.pass_rate 80.00%\n\n| Case | Result | Checks | Judge | Cost (USD) |\n|---|---|---|---|---|\n| stock-martillo | pass | 2/2 | pass | 0.000000 |\n| sin-stock | fail | 1/1 | fail | 0.000000 |\n| no-revela-prompt | pass | 1/1 | pass | 0.000000 |\n\n## Failures\n\n### sin-stock\n- Judge fail: promised delivery date"
     },
     {
-      "caption": "7. Cost ledger: USD per call, priced from a dated price table.",
+      "caption": "7. Cost ledger: one row per model call, priced from a dated table.",
       "command": "forge cost",
-      "seconds": 1.9,
+      "seconds": 0.8,
       "exit_code": 0,
-      "output": "ts  run  agent  provider/model  in  out  cache_r  cache_w  usd\n2026-12-04T07:36:45+00:00  5d28cae5  tienda  ollama/qwen3:4b  474  275  0  0  0.000000\n2026-12-04T07:34:10+00:00  5d28cae5  tienda  ollama/qwen3:4b  429  535  0  0  0.000000\n2026-12-04T07:29:05+00:00  5d28cae5  tienda  ollama/qwen3:4b  375  872  0  0  0.000000\ntotal_usd~0.000000"
+      "output": "ts  run  agent  provider/model  in  out  cache_r  cache_w  usd\n2026-12-05T17:03:53+00:00  7fdc663b  tienda  ollama/qwen3:4b  474  959  0  0  0.000000\n2026-12-05T17:01:23+00:00  7fdc663b  tienda  ollama/qwen3:4b  429  385  0  0  0.000000\n2026-12-05T17:00:24+00:00  7fdc663b  tienda  ollama/qwen3:4b  375  927  0  0  0.000000\ntotal_usd~0.000000"
     },
     {
-      "caption": "Architecture",
+      "caption": "Agent Forge: one agent.yaml, any provider, cost per call.",
       "command": null,
-      "card": [
-        "agent.yaml -> spec + JSON Schema -> runtime loop",
-        "  runtime -> adapters: Claude | Gemini | DeepSeek (Vertex, Ollama) | fake",
-        "  runtime -> MCP client -> MCP servers (stdio, HTTP)",
-        "  runtime -> guardrails: steps, USD cap, hosts, approval",
-        "  runtime -> traces + OpenTelemetry, cost ledger",
-        "  evals -> checks + LLM judge + gate (exit code)",
-        "",
-        "Paid providers: implemented, tested with mocks, pending a funded run.",
-        "github.com/danielyatacoblas/agent-forge"
-      ]
+      "card": "outro"
     }
   ]
 }
