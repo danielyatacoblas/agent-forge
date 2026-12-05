@@ -411,6 +411,20 @@ gitGraph
    checkout staging
    merge develop
    checkout main
+   merge staging
+   checkout develop
+   branch feature/polish-demo
+   commit id: "Polished video, 2x screenshots"
+   commit id: "DEMO_ARGS for make demo"
+   checkout develop
+   merge feature/polish-demo
+   branch docs/gitflow-graph
+   commit id: "gitGraph with the polish branch"
+   checkout develop
+   merge docs/gitflow-graph
+   checkout staging
+   merge develop
+   checkout main
    merge staging tag: "v0.1.0"
 ```
 
