@@ -12,7 +12,6 @@ from __future__ import annotations
 import contextlib
 import datetime as dt
 import json
-import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -173,6 +172,20 @@ def _self_contained_yaml(path: Path) -> tuple[str, bool]:
     return "# yaml-language-server: $schema=../schema.json\n" + body, True
 
 
+def _clear(folder: Path) -> None:
+    """Delete every file under `folder`, then empty subfolders when the OS allows it.
+
+    Files, not the folder itself: sync clients (Google Drive, OneDrive) often hold a lock
+    on directories, which makes removing the tree fail on Windows.
+    """
+    for path in sorted(folder.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        if path.is_file() or path.is_symlink():
+            path.unlink()
+        else:
+            with contextlib.suppress(OSError):
+                path.rmdir()
+
+
 def export_demo(root: Path, out: Path) -> dict[str, Any]:
     """Write the demo export. Only writes inside `out`, which is recreated."""
     root = root.resolve()
@@ -180,9 +193,9 @@ def export_demo(root: Path, out: Path) -> dict[str, Any]:
     if out.exists():
         if not out.is_relative_to(root):
             raise ForgeError(f"refusing to replace {out}: not inside {root}")
-        shutil.rmtree(out)
-    (out / "agents").mkdir(parents=True)
-    (out / "traces").mkdir()
+        _clear(out)
+    (out / "agents").mkdir(parents=True, exist_ok=True)
+    (out / "traces").mkdir(exist_ok=True)
     items: list[dict[str, Any]] = []
 
     (out / "schema.json").write_text(schema_json(), encoding="utf-8", newline="\n")
