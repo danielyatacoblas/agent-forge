@@ -45,7 +45,7 @@ nobody can trigger a paid call through it. The token is random for each run.
 
 Press **Ctrl+C** in the terminal running `make demo`: the API process is stopped and the
 port is released. To run the steps without the API: `uv run python scripts/demo_local.py
---no-serve`; to serve a single request and exit: `--once`.
+--no-serve`; to serve a single request and exit: `--once` (with make: `make demo DEMO_ARGS=--once`).
 
 ## Docker alternative
 
