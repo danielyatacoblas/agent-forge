@@ -147,3 +147,9 @@ def test_schema_stdout_matches_committed_file(tmp_path: Path) -> None:
     out = tmp_path / "s.json"
     assert runner.invoke(app, ["schema", "--out", str(out)]).exit_code == 0
     assert out.read_text(encoding="utf-8") == committed
+
+
+def test_cli_paths_use_forward_slashes() -> None:
+    result = runner.invoke(app, ["validate", str(EXAMPLES / "invalid" / "blocked-host.yaml")])
+    assert "\\" not in result.output.split(":")[0]
+    assert "examples/invalid/blocked-host.yaml" in result.output

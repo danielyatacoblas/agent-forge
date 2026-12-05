@@ -54,7 +54,7 @@ def _resolve_system_prompt(text: str, base_dir: Path | None) -> tuple[str | None
         return None, f"prompt.system: file reference '{text}' needs a base directory"
     path = (base_dir / text).resolve()
     if not path.is_file():
-        return None, f"prompt.system: file not found: {text} (looked in {path})"
+        return None, f"prompt.system: file not found: {text} (looked in {path.as_posix()})"
     content = path.read_text(encoding="utf-8").strip()
     if not content:
         return None, f"prompt.system: file is empty: {text}"
@@ -82,7 +82,7 @@ def validate_data(data: Any, *, source: str = "<data>", base_dir: Path | None = 
 def load_agent(path: str | Path) -> Agent:
     """Read, parse and validate an agent.yaml file."""
     p = Path(path)
-    source = str(path)
+    source = Path(path).as_posix()
     try:
         text = p.read_text(encoding="utf-8")
     except OSError as err:

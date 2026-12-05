@@ -21,6 +21,7 @@ from agent_forge.obs import Observer, OtelObserver, TraceRecorder, make_tracer, 
 from agent_forge.runtime import run as run_agent
 from agent_forge.spec import Agent, load_agent, schema_json, with_model
 from agent_forge.spec.models import JudgeSpec
+from agent_forge.textfmt import print_answer
 from agent_forge.tools import open_agent_tools
 from agent_forge.types import Message, ToolCall
 
@@ -85,7 +86,7 @@ def validate(
             _err(f"FAIL {err}")
             continue
         m = agent.spec.model
-        typer.echo(f"OK   {path}: agent '{agent.spec.name}' ({m.provider}/{m.id})")
+        typer.echo(f"OK   {path.as_posix()}: agent '{agent.spec.name}' ({m.provider}/{m.id})")
     if failed:
         raise typer.Exit(code=1)
 
@@ -102,6 +103,9 @@ def run(
     otel: OtelOpt = "none",
     ledger: Annotated[Path, typer.Option(help="Cost ledger (SQLite).")] = DEFAULT_LEDGER,
     no_ledger: Annotated[bool, typer.Option(help="Do not record cost.")] = False,
+    raw: Annotated[
+        bool, typer.Option(help="Print the answer exactly as the model wrote it.")
+    ] = False,
 ) -> None:
     """Run one turn of an agent and print its answer. Usage and cost go to stderr."""
     recorder = TraceRecorder()
@@ -130,7 +134,7 @@ def run(
         if book is not None:
             book.close()
 
-    typer.echo(result.output)
+    print_answer(result.output, raw=raw)
     u = result.usage
     m = agent.spec.model
     _err(
@@ -194,7 +198,7 @@ def chat(
                 if store and session:
                     store.append(session, new)
                 total += result.cost_usd
-                typer.echo(result.output)
+                print_answer(result.output)
                 _err(f"  steps={result.steps} cost_usd~{result.cost_usd:.6f} total~{total:.6f}")
     except ForgeError as err:
         raise _fail(err) from None
@@ -342,8 +346,8 @@ def new(
         target = create_project(name, template, directory or Path(name))
     except ForgeError as err:
         raise _fail(err) from None
-    typer.echo(f"created {target}")
-    typer.echo(f"next: forge validate {target / 'agent.yaml'}")
+    typer.echo(f"created {target.as_posix()}")
+    typer.echo(f"next: forge validate {(target / 'agent.yaml').as_posix()}")
 
 
 @app.command()
@@ -356,7 +360,7 @@ def schema(
         typer.echo(text, nl=False)
     else:
         out.write_text(text, encoding="utf-8", newline="\n")
-        typer.echo(f"wrote {out}")
+        typer.echo(f"wrote {out.as_posix()}")
 
 
 @app.command()
@@ -397,7 +401,7 @@ def demo_record(
     except ForgeError as err:
         raise _fail(err) from None
     for path in written:
-        typer.echo(f"wrote {path}")
+        typer.echo(f"wrote {path.as_posix()}")
 
 
 def main() -> None:
